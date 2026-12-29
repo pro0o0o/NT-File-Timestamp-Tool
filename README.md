@@ -8,6 +8,7 @@ A low-level Windows utility written in C and x64 Assembly that explores file tim
 - [Features](#features)
 - [Technologies](#technologies)
 - [Requirements](#requirements)
+- [Dependencies](#dependencies)
 - [Technical Details](#technical-details)
 - [Windows Native APIs](#windows-native-apis)
 - [FILE_BASIC_INFORMATION](#file_basic_information)
@@ -54,11 +55,28 @@ It combines C and x64 Assembly to explore Windows internals, including the Proce
 ## Requirements
 
 - Windows x64.
+- Microsoft Visual Studio.
 - Microsoft Visual C/C++ compiler.
 - Microsoft Macro Assembler (MASM).
-- PHNT headers.
 - Windows SDK.
-- An x64-compatible linker.
+- vcpkg.
+
+## Dependencies
+
+### PHNT
+
+This project depends on the PHNT headers for Windows NT Native API declarations.
+
+PHNT must be installed through **vcpkg** before building the project.
+
+The source code includes:
+
+- `phnt_windows.h`
+- `phnt.h`
+
+Make sure PHNT is available in the project's include paths and that vcpkg is properly integrated with Visual Studio.
+
+**Note:** The project also links against `ntdll`, as specified in the source code.
 
 ## Technical Details
 
@@ -357,4 +375,3 @@ Use and testing should be limited to systems and files for which you have explic
 ## License
 
 This project is distributed under the license specified in the `LICENSE` file.
-
